@@ -18,7 +18,7 @@ RSpec.describe "crawler.rb source repositories" do
   SOURCE_REPOS = %w[bipm-data-outcomes bipm-si-brochure rawdata-bipm-metrologia].freeze
 
   crawler_path = File.expand_path("../crawler.rb", __dir__)
-  source = File.read(crawler_path)
+  source = File.read(crawler_path, encoding: "UTF-8")
 
   # Lines that actually execute — commented-out code is not a clone.
   let(:active_lines) { source.lines.reject { |l| l.strip.start_with?("#") } }
@@ -47,7 +47,7 @@ RSpec.describe "crawler.rb source repositories" do
   let(:consumed_dirs) do
     active_lines.filter_map do |line|
       path = line[/chdir:\s*(['"])(.*?)\1/, 2] ||
-             line[/DataFetcher\.fetch\(?\s*(['"])(.*?)\1/, 2]
+             line[/fetcher\.fetch\(?\s*(['"])(.*?)\1/, 2]
       path&.split("/")&.first
     end.uniq
   end

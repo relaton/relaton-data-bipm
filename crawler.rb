@@ -74,6 +74,7 @@ File.write('bipm-si-brochure/build_rxl_only.rb', <<~'RUBY')
       define_method(:initialize) do |file, options|
         options = (options.is_a?(Hash) ? options : {}).dup
         options[:extensions] ||= "rxl" unless options["extensions"]
+        options[:novalid] = true
         orig_init.bind(self).call(file, options)
       end
     end
